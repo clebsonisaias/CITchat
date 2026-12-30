@@ -1775,7 +1775,9 @@ public class TdlibManager implements Iterable<TdlibAccount>, UI.StateListener {
     }
   }
 
-  // Service reporting
+  // Service reporting: CITchat does not upload optional diagnostics.
+  // Keep the existing local diagnostics and Telegram messaging/push registration.
+  private static final boolean SEND_OPTIONAL_DIAGNOSTICS = false;
 
   public void reportPushServiceError (@Nullable String error, @Nullable Throwable fullError) {
     if (EXPERIMENTAL_BUILD_ERROR.equals(error)) {
@@ -1816,6 +1818,7 @@ public class TdlibManager implements Iterable<TdlibAccount>, UI.StateListener {
   private static final String JOB_TYPE_CRASH_REPORT = "crash";
 
   private void reportEvent (String type, Map<String, Object> event) {
+    if (!SEND_OPTIONAL_DIAGNOSTICS) return;
     AppBuildInfo appBuildInfo = Settings.instance().getCurrentBuildInformation();
 
     event.put("sdk", Build.VERSION.SDK_INT);
@@ -1834,6 +1837,7 @@ public class TdlibManager implements Iterable<TdlibAccount>, UI.StateListener {
   }
 
   public void saveCrashes () {
+    if (!SEND_OPTIONAL_DIAGNOSTICS) return;
     final List<Crash> savingCrashes = Settings.instance().getCrashesToSave();
     if (savingCrashes == null || savingCrashes.isEmpty())
       return;
