@@ -115,3 +115,19 @@ git merge upstream/main
 
 Ou use o botão *Sync fork* no GitHub. Conflitos, se aparecerem, costumam ficar nos arquivos
 listados em "O que foi alterado".
+
+
+## Privacidade dos diagnósticos
+
+O CITchat desabilita os envios opcionais de falhas e recuperação do push e
+relatórios de crash pelo método `SaveApplicationLogEvent` herdado do Telegram X.
+Isso não muda o registro normal do aparelho para notificações nem os dados
+de protocolo necessários para mensagens e chamadas. A contagem de franquia
+de internet consulta o próprio UID e, se autorizado nas configurações Android,
+o total local do dispositivo, não uma lista de aplicativos.
+
+Não remova permissões de chamadas, contatos, câmera, armazenamento ou
+localização ao acaso: são recursos do cliente Telegram e precisam ser avaliados
+com o APK e a política de permissões escolhida. A política própria do CITchat e a
+verificação do APK/submódulos ainda precisam ser concluídas antes de uma
+declaração de ausência de telemetria em todas as dependências.
